@@ -1,6 +1,17 @@
 # GENERATED from _bibliography/papers.bib by scripts/bib2yaml.rb — DO NOT EDIT.
 # Edit the .bib and re-run:  ruby scripts/bib2yaml.rb
 
+- title: A modal-basis spatio-temporal Fourier neural operator for seismic response
+    prediction at unmeasured floors
+  category: underreview
+  date: '2026-12-07'
+  venue: Under review
+  citation: Jeon, J., and J. Kim*. A modal-basis spatio-temporal Fourier neural operator
+    for seismic response prediction at unmeasured floors. (Under review).
+  authors: Jeon, J., and J. Kim*
+  year: '2026'
+  directions:
+  - physics
 - title: Data-informed operator-prior-anchored deep ensembles for hysteresis prediction
     and uncertainty propagation to nonlinear dynamic response
   category: underreview
@@ -577,15 +588,6 @@
   authors: Jeon, J., T. Kim*, J. E. Tate, and O. Kwon
   directions:
   - automation
-- title: Modal-basis spatio-temporal Fourier neural operator for virtual sensing of
-    structural seismic responses
-  category: inpreparation
-  venue: In preparation
-  citation: Jeon, J., and J. Kim*. Modal-basis spatio-temporal Fourier neural operator
-    for virtual sensing of structural seismic responses. (In preparation).
-  authors: Jeon, J., and J. Kim*
-  directions:
-  - physics
 - title: Ensemble-based uncertainty quantification for probabilistic surrogate models
     using SINDy
   category: inpreparation
