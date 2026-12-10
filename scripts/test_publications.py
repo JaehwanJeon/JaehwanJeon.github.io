@@ -11,15 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PREPARATION = [
     {
-        "title": "An automated framework for substation topology extraction and ice and wind "
-                 "fragility assessment using vision-language models",
-        "category": "inpreparation",
-        "venue": "In preparation",
-        "citation": "Jeon, J., T. Kim*, J. E. Tate, and O. Kwon. An automated framework for substation "
-                    "topology extraction and ice and wind fragility assessment using vision-language "
-                    "models. (In preparation).",
-    },
-    {
         "title": "Ensemble-based uncertainty quantification for probabilistic surrogate models using SINDy",
         "category": "inpreparation",
         "venue": "In preparation",
@@ -44,17 +35,37 @@ PREPARATION = [
     },
 ]
 
-MODAL_FNO_TITLE = ("A modal-basis spatio-temporal Fourier neural operator for seismic response prediction "
-                   "at unmeasured floors")
+# Manuscripts that left "In preparation" on submission (newest first), with a phrase unique to each
+SUBMITTED = [
+    ("Vision-language model agents", {
+        "title": "Vision-language model agents for constructing substation models from single-line "
+                 "diagrams for fragility assessment",
+        "category": "underreview",
+        "date": "2026-12-09",
+        "venue": "Under review",
+        "citation": "Jeon, J., T. Kim*, J. E. Tate, and O. Kwon. Vision-language model agents for "
+                    "constructing substation models from single-line diagrams for fragility assessment. "
+                    "(Under review).",
+    }),
+    ("Fourier neural operator", {
+        "title": "A modal-basis spatio-temporal Fourier neural operator for seismic response prediction "
+                 "at unmeasured floors",
+        "category": "underreview",
+        "date": "2026-12-07",
+        "venue": "Under review",
+        "citation": "Jeon, J., and J. Kim*. A modal-basis spatio-temporal Fourier neural operator for "
+                    "seismic response prediction at unmeasured floors. (Under review).",
+    }),
+]
 
 LLM_TITLE = "Automating Structural Reliability Analysis with a Multi-Agent Large Language Model Framework"
 
 # publications.yml order before the in-preparation section was added (same-date pairs included)
 EXISTING_ORDER = [
-    "jeon2026modalfno", "joo2026operatorprior", "joo2026pet", "park2026iabsesindy", "park2026iabsepet",
-    "guo2026rubber", "park2026ancrisst", "jeon2026llm", "joo2026isrerm", "park2026isrerm", "joo2026emi", "park2026emi",
-    "joo2026kns", "jeon2026ensemble", "jeon2026dissertation", "jeon2026unified", "joo2025coseik",
-    "jeon2025coseik", "joo2025cecar", "jeon2025cecar", "joo2025kepic", "joo2025icossar",
+    "jeon2026substation", "jeon2026modalfno", "joo2026operatorprior", "joo2026pet", "park2026iabsesindy",
+    "park2026iabsepet", "guo2026rubber", "park2026ancrisst", "jeon2026llm", "joo2026isrerm", "park2026isrerm",
+    "joo2026emi", "park2026emi", "joo2026kns", "jeon2026ensemble", "jeon2026dissertation", "jeon2026unified",
+    "joo2025coseik", "jeon2025coseik", "joo2025cecar", "jeon2025cecar", "joo2025kepic", "joo2025icossar",
     "jeon2025icossar", "jeon2025emi", "jeon2025nnaugmented", "jeon2024ksce", "jeon2024apssra",
     "jeon2024wcee", "jeon2024eccomas", "jeon2024emipmc", "jeon2024smirt", "jeon2023ksce",
     "jeon2023icasp", "jeon2023emi", "jeon2022wcacem", "jeon2022coseik", "jeon2021kibse", "jeon2021ksce",
@@ -121,15 +132,11 @@ class PublicationDataTest(unittest.TestCase):
             "citation": f"Jeon, J., C. H. Lee, J. Choo, and T. Kim. {LLM_TITLE}. (Under review).",
         }])
 
-    def test_modal_fno_moved_to_under_review(self):
-        entry = [cv_fields(p) for p in self.pubs if "Fourier neural operator" in p["title"]]
-        self.assertEqual(entry, [{
-            "title": MODAL_FNO_TITLE,
-            "category": "underreview",
-            "date": "2026-12-07",
-            "venue": "Under review",
-            "citation": f"Jeon, J., and J. Kim*. {MODAL_FNO_TITLE}. (Under review).",
-        }])
+    def test_submitted_manuscripts_moved_to_under_review(self):
+        for phrase, expected in SUBMITTED:
+            entries = [cv_fields(p) for p in self.pubs if phrase in p["title"]]
+            self.assertEqual(entries, [expected])
+        self.assertEqual([p["title"] for p in self.pubs[:len(SUBMITTED)]], [e["title"] for _, e in SUBMITTED])
 
     def test_website_fields(self):
         directions = {"physics", "uq", "automation"}
@@ -183,8 +190,9 @@ class CVPreparationSectionTest(unittest.TestCase):
         llm = escaped(f"Jeon, J., C. H. Lee, J. Choo, and T. Kim. {LLM_TITLE}. (Under review).")
         self.assertIn(llm, review)
         self.assertNotIn(llm, journals)
-        self.assertEqual(text.count("Fourier neural operator"), 1)
-        self.assertIn(escaped(f"Jeon, J., and J. Kim*. {MODAL_FNO_TITLE}. (Under review)."), review)
+        for phrase, expected in SUBMITTED:
+            self.assertEqual(text.count(phrase), 1)
+            self.assertIn(escaped(expected["citation"]), review)
 
 
 if __name__ == "__main__":

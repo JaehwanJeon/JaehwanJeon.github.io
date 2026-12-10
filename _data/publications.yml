@@ -1,6 +1,18 @@
 # GENERATED from _bibliography/papers.bib by scripts/bib2yaml.rb — DO NOT EDIT.
 # Edit the .bib and re-run:  ruby scripts/bib2yaml.rb
 
+- title: Vision-language model agents for constructing substation models from single-line
+    diagrams for fragility assessment
+  category: underreview
+  date: '2026-12-09'
+  venue: Under review
+  citation: Jeon, J., T. Kim*, J. E. Tate, and O. Kwon. Vision-language model agents
+    for constructing substation models from single-line diagrams for fragility assessment.
+    (Under review).
+  authors: Jeon, J., T. Kim*, J. E. Tate, and O. Kwon
+  year: '2026'
+  directions:
+  - automation
 - title: A modal-basis spatio-temporal Fourier neural operator for seismic response
     prediction at unmeasured floors
   category: underreview
@@ -578,16 +590,6 @@
   details: October 20–22, Gwangju, Korea
   directions:
   - physics
-- title: An automated framework for substation topology extraction and ice and wind
-    fragility assessment using vision-language models
-  category: inpreparation
-  venue: In preparation
-  citation: Jeon, J., T. Kim*, J. E. Tate, and O. Kwon. An automated framework for
-    substation topology extraction and ice and wind fragility assessment using vision-language
-    models. (In preparation).
-  authors: Jeon, J., T. Kim*, J. E. Tate, and O. Kwon
-  directions:
-  - automation
 - title: Ensemble-based uncertainty quantification for probabilistic surrogate models
     using SINDy
   category: inpreparation
