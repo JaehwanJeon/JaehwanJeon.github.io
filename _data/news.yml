@@ -5,6 +5,11 @@
 #   icon  : talk | paper | briefcase | cap
 #   text  : one line; Markdown allowed (links, *italics*)
 
+- date: 2026-12-11
+  label: Seminar
+  icon: talk
+  text: "[Invited SPARK seminar at Western University’s Centre for Multi-hazard Risk & Resilience](/posts/2026/12/spark-seminar-western/)"
+
 - date: 2026-10-01
   label: Seminars
   icon: talk
