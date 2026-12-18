@@ -1,41 +1,57 @@
-# News on the home page — newest first; the home page shows the first 6.
+# News — newest first; the home page shows the first 6, the News page (/news/) all of them.
 # To add: copy a block to the top and edit it.
 #   date  : YYYY-MM or YYYY-MM-DD (shown as "Oct 2026")
 #   label : short tag shown in brackets
 #   icon  : talk | paper | briefcase | cap
 #   text  : one line; Markdown allowed (links, *italics*)
+#   image : (optional) picture beside the item on the News page, a path under /images/
+#           e.g. posts/<post-slug>/cover.jpg; without one the page shows the icon instead
+#   fit   : (optional) how the picture fills its 3:2 box — cover (default, cropped to fill),
+#           top (cropped, keeps the top-left corner), contain (whole picture on white)
 
 - date: 2026-12-11
   label: Seminar
   icon: talk
   text: "[Invited SPARK seminar at Western University’s Centre for Multi-hazard Risk & Resilience](/posts/2026/12/spark-seminar-western/)"
+  image: posts/2026-12-11-spark-seminar-western/cover.jpg
+  fit: top
 
 - date: 2026-10-01
   label: Seminars
   icon: talk
   text: "[Research talks at Yonsei University and Seoul National University](/posts/2026/10/korea-seminars/)"
+  image: posts/2026-10-01-korea-seminars/cover.jpg
 
 - date: 2026-09-29
   label: New paper
   icon: paper
-  text: "[Physics-based encoder-only Transformer for structural hysteresis prediction and dynamic analysis](https://doi.org/10.1002/eqe.70298), led by Jongha Joo, in *Earthquake Engineering & Structural Dynamics*"
+  text: "[Physics-based encoder-only Transformer for structural hysteresis prediction and dynamic analysis](https://doi.org/10.1002/eqe.70298), in *Earthquake Engineering & Structural Dynamics*"
+  image: research/hysteresis-prediction.svg
+  fit: contain
 
 - date: 2026-08-11
   label: Talk
   icon: talk
   text: "Multi-agent LLM framework for structural reliability analysis, presented at the Future of the Building Industry Workshop, University of Nebraska–Lincoln"
+  image: research/reliability-llm.png
+  fit: top
 
 - date: 2026-05-01
   label: Appointment
   icon: briefcase
   text: "[Joined the University of Toronto as a Postdoctoral Fellow](/posts/2026/05/postdoc-uoft/)"
+  image: posts/2026-05-01-postdoc-uoft/cover.png
 
 - date: 2026-03-13
   label: New paper
   icon: paper
   text: "[Ensemble-based uncertainty quantification and decomposition of probabilistic surrogate models](/posts/2026/03/strusafe-ensemble-uq/), in *Structural Safety*"
+  image: posts/2026-03-13-strusafe-ensemble-uq/cover.png
+  fit: contain
 
 - date: 2026-02-01
   label: Degree
   icon: cap
   text: "Ph.D. in Civil and Environmental Engineering, Seoul National University"
+  image: logos/logo-snu.png
+  fit: contain

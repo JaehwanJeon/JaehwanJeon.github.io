@@ -33,7 +33,7 @@
       <div class="navwrap">
         <nav class="nav" aria-label="Main">
           <ul>
-            {% for item in site.data.navigation.jj %}{% assign current = false %}{% if page.url == item.url %}{% assign current = true %}{% elsif item.url == "/research/" and page.url contains "/research/" %}{% assign current = true %}{% endif %}
+            {% for item in site.data.navigation.jj %}{% assign current = false %}{% if page.url == item.url %}{% assign current = true %}{% elsif item.url == "/research/" and page.url contains "/research/" %}{% assign current = true %}{% elsif item.url == "/news/" and page.url contains "/posts/" %}{% assign current = true %}{% elsif item.url == "/news/" and page.url == "/year-archive/" %}{% assign current = true %}{% endif %}
             <li><a href="{{ base_path }}{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}
           </ul>
         </nav>

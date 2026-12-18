@@ -46,7 +46,7 @@ redirect_from:
     {% for n in site.data.news limit: 6 %}
     <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-{{ n.icon | default: 'paper' }}"></use></svg>[{{ n.label }}] {{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>{% endfor %}
   </ul>
-  <p><a href="{{ base_path }}/year-archive/">All posts</a></p>
+  <p><a href="{{ base_path }}/news/">All news</a></p>
 
   <h2>Positions and education</h2>
   <ul class="affil">

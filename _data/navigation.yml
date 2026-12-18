@@ -35,6 +35,8 @@ main:
 jj:
   - title: "About"
     url: /
+  - title: "News"
+    url: /news/
   - title: "Research"
     url: /research/
   - title: "Publications"

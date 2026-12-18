@@ -116,6 +116,18 @@ main > div > :first-child { margin-top: 0; }
 .news li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.25rem; }
 @media (min-width: 36rem) { .news li { grid-template-columns: 6.5rem minmax(0, 1fr); } }
 .news time { color: var(--muted); font-size: 0.875rem; padding-top: 0.12rem; font-variant-numeric: tabular-nums; }
+/* News page: a 3:2 picture beside each item (image/fit in _data/news.yml) */
+.news-cards > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 0.9rem; align-items: start; margin-bottom: 1.6rem; }
+@media (min-width: 36rem) { .news-cards > li { grid-template-columns: 10rem minmax(0, 1fr); gap: 0 1.4rem; } }
+.news-cards p { margin: 0; }
+.news-thumb { display: block; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--rule); border-radius: 2px; background: var(--rule); }
+.news-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.news-thumb.fit-top img { object-position: 0 0; }
+.news-thumb.fit-contain { background: #FFFFFF; }
+.news-thumb.fit-contain img { object-fit: contain; padding: 7%; }
+.news-thumb.blank { display: grid; place-items: center; color: var(--muted); }
+.news-thumb.blank .icon { width: 1.75rem; height: 1.75rem; }
+.news-cards .news-meta { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.2rem; font-variant-numeric: tabular-nums; }
 .cite b { color: var(--heading); font-weight: var(--b-weight); }
 .note { color: var(--muted); font-style: italic; }
 .inline-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }

@@ -1,0 +1,23 @@
+---
+layout: jj
+title: "News"
+permalink: /news/
+---
+{% include base_path %}
+{% comment %} Rendered from _data/news.yml (newest first; the home page shows the first 6).
+  Each item has a picture (image/fit in news.yml) or, without one, its icon; the picture links where the text's first link goes. {% endcomment %}
+<h1>News</h1>
+{% assign by_year = site.data.news | group_by_exp: "n", "n.date | date: '%Y'" %}
+{% for y in by_year %}
+<h2>{{ y.name }}</h2>
+<ul class="plain news-cards">
+  {% for n in y.items %}{% assign d = n.date | append: "" %}{% assign html = n.text | markdownify | remove: "<p>" | remove: "</p>" | strip %}{% assign parts = html | split: 'href="' %}{% assign url = nil %}{% if parts.size > 1 %}{% assign url = parts[1] | split: '"' | first %}{% endif %}
+  <li>
+    {% if url %}<a class="news-thumb fit-{{ n.fit | default: 'cover' }}{% unless n.image %} blank{% endunless %}" href="{{ url }}" tabindex="-1" aria-hidden="true">{% else %}<span class="news-thumb fit-{{ n.fit | default: 'cover' }}{% unless n.image %} blank{% endunless %}" aria-hidden="true">{% endif %}{% if n.image %}<img src="{{ base_path }}/images/{{ n.image }}" alt="" loading="lazy">{% else %}<svg class="icon" focusable="false"><use href="#i-{{ n.icon | default: 'paper' }}"></use></svg>{% endif %}{% if url %}</a>{% else %}</span>{% endif %}
+    <div>
+      <p class="news-meta"><time datetime="{{ d }}">{% if d.size == 7 %}{{ n.date | date: "%b" }}{% else %}{{ n.date | date: "%b %-d" }}{% endif %}</time> · {{ n.label }}</p>
+      <p>{{ html }}</p>
+    </div>
+  </li>{% endfor %}
+</ul>
+{% endfor %}
