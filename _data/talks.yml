@@ -9,6 +9,12 @@
 #   venue    : host(s)
 #   location : (optional) e.g. "Online", "Toronto, Canada"
 
+- title: "Toward Trustworthy and Autonomous Structural Engineering"
+  date: 2026-12-11
+  type: "Invited Seminar"
+  venue: "SPARK Seminar (Seminar Platform for Adaptive Resilience Knowledge), Centre for Multi-hazard Risk & Resilience, Western University"
+  location: "London, ON, Canada (hybrid)"
+
 - title: "Trustworthy AI for Structural Safety: Physics, Uncertainty, and Automation"
   date: 2026-10-01
   type: "BK Invited Seminar"
